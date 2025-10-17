@@ -42,7 +42,7 @@ When contributing to this repository, please ensure:
 Run these checks:
 ```bash
 # Check for potential secrets in staged files (basic check)
-git diff --cached | grep -i -E "(password|secret|api[_-]?key|token|private[_-]?key|access[_-]?key|auth)"
+git diff --cached | grep -i -E "(password|secret|api[_\-]?key|token|private[_\-]?key|access[_\-]?key|auth)"
 
 # Review files that will be committed
 git status
