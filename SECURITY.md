@@ -41,14 +41,19 @@ When contributing to this repository, please ensure:
 
 Run these checks:
 ```bash
-# Check for potential secrets in staged files
-git diff --cached | grep -i -E "(password|secret|api_key|token|private_key)"
+# Check for potential secrets in staged files (basic check)
+git diff --cached | grep -i -E "(password|secret|api[_-]?key|token|private[_-]?key|access[_-]?key|auth)"
 
 # Review files that will be committed
 git status
 
 # Ensure .env files are not staged
-git status | grep -i "\.env"
+git ls-files --cached | grep -E '\.env'
+
+# For better secret detection, use dedicated tools:
+# - git-secrets: https://github.com/awslabs/git-secrets
+# - truffleHog: https://github.com/trufflesecurity/trufflehog
+# - detect-secrets: https://github.com/Yelp/detect-secrets
 ```
 
 ## Dependency Security
